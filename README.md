@@ -4,36 +4,49 @@ A simple web scraping project that extracts, transforms, and loads (ETL) courses
 
 ## Getting started
 
-**Requirements**: Python 3.9+ and a virtual environment:
+**Requirements**: Python 3.10+ and [uv](https://docs.astral.sh/uv/):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
-
-pip install -r requirements.txt
+uv sync
 ```
 
 ### Usage
 
-Each script scrapes a different part of the undergraduate calendar and writes the results to the `data/` directory.
+Each command scrapes a different part of the undergraduate calendar and writes the results as JSON to the output directory (`data/` by default).
 
 ```bash
 # Scrape all undergrad programs -> data/programs.json
-python programs.py
+uv run course-scraper programs
 
 # Scrape all undergrad courses -> data/courses.json
-python courses.py
+uv run course-scraper courses
 ```
 
-## Calendar configuration
+| Flag              | Description                                                                                                                                  | Default |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `--year`          | Academic year of the calendar to scrape. Defaults to the current academic year, which runs from September 1 to August 31 (e.g. `2026-2027`). | current |
+| `--out`, `-o`     | Directory the JSON file is written to.                                                                                                       | `data/` |
+| `--verbose`, `-v` | Log progress (`INFO`) instead of only warnings.                                                                                              | off     |
 
-Both scripts target the latest calendar by default. To scrape a different academic year, change the `YEAR` constant.
-
-```python
-YEAR = "2022-2023"
+```bash
+uv run course-scraper courses --year 2022-2023 -o out -v
 ```
 
 There is no guarantee that future and calendars prior to 2016-2017 can be successfully scrapped.
+
+### Use as a library
+
+```bash
+uv add git+https://github.com/JackieLi565/course-scraper@v0.1.0
+```
+
+```python
+from course_scraper import Scraper
+
+scraper = Scraper(year="2022-2023")
+programs = scraper.programs()
+courses = scraper.courses()
+```
 
 ## Schema
 

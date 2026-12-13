@@ -1,0 +1,26 @@
+[project]
+name = "course-scraper"
+version = "0.1.0"
+description = "Scrape courses and programs from Toronto Metropolitan University's undergraduate calendar."
+readme = "README.md"
+authors = [
+    { name = "Jackie", email = "li.jackie565@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "requests>=2.34.2",
+    "typer>=0.29.1",
+]
+
+[project.scripts]
+course-scraper = "course_scraper.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
