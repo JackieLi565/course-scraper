@@ -12,7 +12,7 @@ uv sync
 
 ### Usage
 
-Each command scrapes a different part of the undergraduate calendar and writes the results as JSON to the output directory (`data/` by default).
+Each command scrapes a different part of the undergraduate calendar and writes the results as JSON.
 
 ```bash
 # Scrape all undergrad programs -> data/programs.json
@@ -37,22 +37,20 @@ There is no guarantee that future and calendars prior to 2016-2017 can be succes
 ### Use as a library
 
 ```bash
-uv add git+https://github.com/JackieLi565/course-scraper@v0.1.0
+uv add git+https://github.com/JackieLi565/course-scraper@<tag>
 ```
 
 ```python
-from course_scraper import Scraper
+import course_scraper as cs
 
-scraper = Scraper(year="2022-2023")
-programs = scraper.programs()
-courses = scraper.courses()
+year = cs.academic_year(today())
+programs = cs.programs(year)
+courses = cs.courses(year)
 ```
 
 ## Schema
 
 ### Programs
-
-`data/programs.json` contains a list of program objects.
 
 | Field     | Type     | Description                                                 | Example                                                                                              |
 | --------- | -------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -62,8 +60,6 @@ courses = scraper.courses()
 | `faculty` | `string` | Faculty that offers the program.                            | `"Faculty of Arts"`                                                                                  |
 
 ### Courses
-
-`data/courses.json` contains a list of course objects.
 
 | Field              | Type             | Description                                                   | Example                                                                                    |
 | ------------------ | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |

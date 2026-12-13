@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from course_scraper.core import Scraper
+from course_scraper.core import academic_year
 
 @pytest.mark.parametrize(
     ("today", "expected"),
@@ -16,8 +16,4 @@ from course_scraper.core import Scraper
     ],
 )
 def test_academic_year(today, expected):
-    assert Scraper.academic_year(today) == expected
-
-
-def test_academic_year_defaults_to_today():
-    assert Scraper.academic_year() == Scraper.academic_year(date.today())
+    assert academic_year(today) == expected
